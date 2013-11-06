@@ -49,16 +49,16 @@
 <vertex>:
 	(<float> (, <float>)*) // amount = <vertexsize>
 
-<meshpart>:
+<mesh-part>:
 {
-	"id":	<meshpartid>,
-	"type":	<primitivetype>,
+	"id":	<mesh-part-id>,
+	"type":	<primitive-type>,
 	"indices": [(<index> (, <index>)*)?]
 }
 
-<meshpartid>: string // unique for all meshparts within the file
+<mesh-part-id>: string // unique for all meshparts within the file
 
-<primitivetype>:
+<primitive-type>:
 	  <integer> // A GL_ enum value
 	| "TRIANGLES" | "LINES" | "POINTS" | "TRIANGLE_STRIP" | "LINE_STRIP"
 
@@ -66,19 +66,19 @@
 
 <texture>:
 {
-	"id": <textureid>,
+	"id": <texture-id>,
 	"filename": <string>
 }
 
-<textureid>: string // unique for each texture
+<texture-id>: string // unique for each texture
 
 <material>:
 {
-	"id": <materialid>
+	"id": <material-id>
 	(, <attribute-alias>: <attribute-value>)*
 }
 
-<materialid>: string // unique for all materials within the file
+<material-id>: string // unique for all materials within the file
 
 <attribute-alias>: 
 	  <blending-attribute>
@@ -107,38 +107,36 @@
 
 <node>:
 {
-	"id": <nodeid>
+	"id": <node-id>
 	(, "translation": <xyz>)?
 	(, "rotation": <quaternion>)?
 	(, "scale": <xyz>)?
 	(, "mesh": <string>)? // DEPRECATED
-	(, "parts": [(<nodepart> (, <nodepart>)*)?])?
+	(, "parts": [(<node-part> (, <node-part>)*)?])?
 	(, "children": [(<node> (, <node>)*)?])?
 }
 
-<nodeid>: string // unique for each node
+<node-id>: string // unique for each node
 
-
-
-<nodepart>:
+<node-part>:
 {
-	"meshpartid": <meshpartid>,
-	"materialid": <materialid>
-	(, "bones": [(<nodeid> (, <nodeid>)*)?])?
-	(, "uvMapping": [(<uvmapping> (, <uvmapping>)*)?])?
+	"meshpartid": <mesh-part-id>,
+	"materialid": <material-id>
+	(, "bones": [(<node-id> (, <node-id>)*)?])?
+	(, "uvMapping": [(<uv-mapping> (, <uv-mapping>)*)?])?
 }
 
-<uvmapping>: [(<integer> (, <integer>)*)?])?
+<uv-mapping>: [(<integer> (, <integer>)*)?])?
 
 <animation>:
 {
-	"id": <animationid>
-	(, "bones": [(<nodeanimation> (, <nodeanimation>)*)?])?
+	"id": <animation-id>
+	(, "bones": [(<node-animation> (, <node-animation>)*)?])?
 }
 
-<nodeanimation>:
+<node-animation>:
 {
-	"boneId": <nodeid>,
+	"boneId": <node-id>,
 	"keyframes": [(<keyframe> (, <keyframe>)*)?]
 }
 
