@@ -128,7 +128,8 @@
 <int-attribute>:
 	"cullface"
 <int-attribute-value>:
-	<integer>
+	  <integer>
+	| "FRONT" | "BACK" | "FRONT_AND_BACK" | "NONE"
 
 <texture-attribute>:
 	"diffuseTexture" | "specularTexture" | "bumpTexture" | "normalTexture"
