@@ -2,11 +2,11 @@
 <root>:
 {
 	"version": [<integer>, <integer>]
-	(, "meshes": [(<mesh> (, <mesh>)*)?])?
-	(, "textures": [(<texture> (, <texture>)*)?]?
-	(, "materials": [(<material> (, <material>)*)?])?
-	(, "nodes": [(<node> (, <node>)*)?])?
-	(, "animations": [(<animation> (, <animation>)*)?])?
+	("meshes": [(<mesh> (, <mesh>)*)?])?
+	("textures": [(<texture> (, <texture>)*)?]?
+	("materials": [(<material> (, <material>)*)?])?
+	("nodes": [(<node> (, <node>)*)?])?
+	("animations": [(<animation> (, <animation>)*)?])?
 }
 
 <rgb>:
@@ -33,10 +33,10 @@
 {
 	"usage": <attribute-usage>,
 	"size": <integer> // size in number of floats
-	(, "index": <integer>)? // zero-based usage identifier, default: auto-increment on same usage
-	(, "type": <attribute-type>)? // default "FLOAT"
-	(, "components": <integer>)? // default: sizeof(float) * size / sizeof(type)
-	(, "normalize": <bool>)? // default: type != "FLOAT"
+	("index": <integer>)? // zero-based usage identifier, default: auto-increment on same usage
+	("type": <attribute-type>)? // default "FLOAT"
+	("components": <integer>)? // default: sizeof(float) * size / sizeof(type)
+	("normalize": <bool>)? // default: type != "FLOAT"
 }
 
 <attribute-usage>:
@@ -75,7 +75,7 @@
 <material>:
 {
 	"id": <material-id>
-	(, <attribute-alias>: <attribute-value>)*
+	(<attribute-alias>: <attribute-value>)*
 }
 
 <material-id>: string // unique for all materials within the file
@@ -93,7 +93,6 @@
 <attribute-value>: 
 	  <blending-attribute-value>
 	| <color-attribute-value>
-	| <cubemap-attribute-value>
 	| <depthtest-attribute-value>
 	| <float-attribute-value>
 	| <int-attribute-value>
@@ -103,22 +102,33 @@
 <blending-attribute>:
 	"blended"
 <blending-attribute-value>:
-	<???> // FIXME
+{
+	("blended": <bool>)? // default: true
+	("opacity": <float>)? // default: 1.0
+	("source": <blend-function>)? // default SRC_ALPHA
+	("destination": <blend-function>)? // default ONE_MINUS_SRC_ALPHA
+}
+<blend-function>:
+	  <integer> // A GL_ enum value
+	| "SRC_ALPHA" | "ONE_MINUS_SRC_ALPHA" // FIXME: Add others
 
 <color-attribute>: 
-	"diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor" | "ambientLightColor" | "fogColor"
+	"diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor"
 <color-attribute-value>:
 	<color>
-
-<cubemap-attribute>:
-	"environmentMapTexture"
-<cubemap-attribute-value>:
-	<???> // FIXME
 
 <depthtest-attribute>:
 	"depthStencil"
 <depthtest-attribute-value>:
-	<???> // FIXME
+{
+	("function": <depth-function>)? // default LEQUAL
+	("near": <float>)? // default: 0.0
+	("far": <float>)? // default: 1.0
+	("write": <bool>)? // default: true
+}
+<depth-function>:
+	  <integer> // A GL_ enum value
+	| "LEQUAL" // FIXME: Add other functions
 
 <float-attribute>:
 	"shininess" | "alphaTest"
@@ -139,12 +149,12 @@
 <node>:
 {
 	"id": <node-id>
-	(, "translation": <xyz>)?
-	(, "rotation": <quaternion>)?
-	(, "scale": <xyz>)?
-	(, "mesh": <string>)? // DEPRECATED
-	(, "parts": [(<node-part> (, <node-part>)*)?])?
-	(, "children": [(<node> (, <node>)*)?])?
+	("translation": <xyz>)?
+	("rotation": <quaternion>)?
+	("scale": <xyz>)?
+	("mesh": <string>)? // DEPRECATED
+	("parts": [(<node-part> (, <node-part>)*)?])?
+	("children": [(<node> (, <node>)*)?])?
 }
 
 <node-id>: string // unique for each node
@@ -153,8 +163,8 @@
 {
 	"meshpartid": <mesh-part-id>,
 	"materialid": <material-id>
-	(, "bones": [(<node-id> (, <node-id>)*)?])?
-	(, "uvMapping": [(<uv-mapping> (, <uv-mapping>)*)?])?
+	("bones": [(<node-id> (, <node-id>)*)?])?
+	("uvMapping": [(<uv-mapping> (, <uv-mapping>)*)?])?
 }
 
 <uv-mapping>: [(<integer> (, <integer>)*)?])?
@@ -162,7 +172,7 @@
 <animation>:
 {
 	"id": <animation-id>
-	(, "bones": [(<node-animation> (, <node-animation>)*)?])?
+	("bones": [(<node-animation> (, <node-animation>)*)?])?
 }
 
 <node-animation>:
@@ -174,8 +184,8 @@
 <keyframe>:
 {
 	"keytime": <float>
-	(, "translation": <xyz>)
-	(, "rotation": <quaternion>)
-	(, "scale": <xyz>)
+	("translation": <xyz>)
+	("rotation": <quaternion>)
+	("scale": <xyz>)
 }
 ```
