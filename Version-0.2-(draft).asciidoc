@@ -1,9 +1,11 @@
 Changes:
-* Overall: allow integer next to string for enums (e.g. for GL_ values), mostly useful for g3db
-* Textures: move away from materials onto the root (todo: add texture region support)
+
+* Overall: allow integer instead of string for enums (e.g. for GL_ values), mostly useful for g3db
 * Attribute: more flexible (allow specify size, type, index etc)
+* Material: move textures to the root (todo: add texture region support)
 * Material: use Material.Attribute alias as key and allow user definable values
 * Animation: add material-animation
+
 ```
 <root>:
 {
