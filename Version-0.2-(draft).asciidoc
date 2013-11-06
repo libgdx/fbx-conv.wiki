@@ -90,20 +90,50 @@
 	| <texture-attribute>
 	| <string> // user-definable
 
+<attribute-value>: 
+	  <blending-attribute-value>
+	| <color-attribute-value>
+	| <cubemap-attribute-value>
+	| <depthtest-attribute-value>
+	| <float-attribute-value>
+	| <int-attribute-value>
+	| <texture-attribute-value>
+	| <???> // user-definable value
+
 <blending-attribute>:
 	"blended"
+<blending-attribute-value>:
+	<???> // FIXME
+
 <color-attribute>: 
 	"diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor" | "ambientLightColor" | "fogColor"
+<color-attribute-value>:
+	<color>
+
 <cubemap-attribute>:
 	"environmentMapTexture"
+<cubemap-attribute-value>:
+	<???> // FIXME
+
 <depthtest-attribute>:
 	"depthStencil"
+<depthtest-attribute-value>:
+	<???> // FIXME
+
 <float-attribute>:
 	"shininess" | "alphaTest"
+<float-attribute-value>:
+	<float>
+
 <int-attribute>:
 	"cullface"
+<int-attribute-value>:
+	<integer>
+
 <texture-attribute>:
 	"diffuseTexture" | "specularTexture" | "bumpTexture" | "normalTexture"
+<texture-attribute-value>:
+	<texture-id>
 
 <node>:
 {
