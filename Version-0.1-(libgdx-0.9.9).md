@@ -1,5 +1,5 @@
 The G3DB and G3DJ file format, version 0.1
-
+```
 <root>:
 {
 	"version": [<majorversion>, <minorversion>]
@@ -113,3 +113,4 @@ The G3DB and G3DJ file format, version 0.1
 	(, "rotation": <quaternion>)
 	(, "scale": <xyz>)
 }
+```
