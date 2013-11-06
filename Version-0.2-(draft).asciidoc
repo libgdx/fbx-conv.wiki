@@ -1,3 +1,9 @@
+Changes:
+- Overall: allow integer next to string for enums (e.g. for GL_ values), mostly useful for g3db
+- Textures: move away from materials onto the root (todo: add texture region support)
+- Attribute: more flexible (allow specify size, type, index etc)
+- Material: use Material.Attribute alias as key and allow user definable values
+- Animation: add material-animation
 ```
 <root>:
 {
@@ -172,20 +178,33 @@
 <animation>:
 {
 	"id": <animation-id>
-	("bones": [(<node-animation> (, <node-animation>)*)?])?
+	("nodes": [(<node-animation> (, <node-animation>)*)?])?
+	("materials": [(<material-animation> (, <material-animation>)*)?])?
 }
 
 <node-animation>:
 {
-	"boneId": <node-id>,
-	"keyframes": [(<keyframe> (, <keyframe>)*)?]
+	"node": <node-id>,
+	"keyframes": [(<node-keyframe> (, <node-keyframe>)*)?]
 }
 
-<keyframe>:
+<node-keyframe>:
 {
 	"keytime": <float>
 	("translation": <xyz>)
 	("rotation": <quaternion>)
 	("scale": <xyz>)
+}
+
+<material-animation>:
+{
+	"material": <material-id>,
+	"keyframes": [(<material-keyframe> (, <material-keyframe>)*)?]
+}
+
+<material-keyframe>:
+{
+	"keytime": <float>
+	(<attribute-alias>: <attribute-value>)*
 }
 ```
