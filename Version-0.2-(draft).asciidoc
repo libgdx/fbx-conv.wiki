@@ -9,6 +9,19 @@
 	(, "animations": [(<animation> (, <animation>)*)?])?
 }
 
+<rgb>:
+	[<float>, <float>, <float>]
+<rgba>:
+	[<float>, <float>, <float>, <float>]
+<color>:
+	<rgb> | <rgba>
+<xyz>:
+	[<float>, <float>, <float>]
+<xyzw>:
+	[<float>, <float>, <float>, <float>]
+<quaternion>:
+	<xyzw>
+
 <mesh>:
 {
 	"attributes": [<atribute> (, <attribute>)*],
@@ -26,10 +39,15 @@
 	(, "normalize": <bool>)? // default: type != "FLOAT"
 }
 
-<attribute-usage>: "POSITION" | "NORMAL" | "COLOR" | "COLORPACKED" | "TANGENT" | "BINORMAL" | "TEXCOORD" | "BLENDWEIGHT"
-<attribute-type>: "BYTE" | "UNSIGNED_BYTE" | "SHORT" | "UNSIGNED_SHORT" | "FIXED" | "FLOAT"
+<attribute-usage>:
+	  <integer> // See VertexAttributes.Usage
+	| "POSITION" | "NORMAL" | "COLOR" | "COLORPACKED" | "TANGENT" | "BINORMAL" | "TEXCOORD" | "BLENDWEIGHT"
+<attribute-type>:
+	  <integer> // A GL_ enum value
+	| "BYTE" | "UNSIGNED_BYTE" | "SHORT" | "UNSIGNED_SHORT" | "FIXED" | "FLOAT"
 
-<vertex>: (<float> (, <float>)*) // amount = <vertexsize>
+<vertex>:
+	(<float> (, <float>)*) // amount = <vertexsize>
 
 <meshpart>:
 {
@@ -40,7 +58,9 @@
 
 <meshpartid>: string // unique for all meshparts within the file
 
-<primitivetype>: "TRIANGLES" | "LINES" | "POINTS" | "TRIANGLE_STRIP" | "LINE_STRIP"
+<primitivetype>:
+	  <integer> // A GL_ enum value
+	| "TRIANGLES" | "LINES" | "POINTS" | "TRIANGLE_STRIP" | "LINE_STRIP"
 
 <index>: integer // 0 <= <index> < <vertexcount>
 
@@ -61,16 +81,29 @@
 <materialid>: string // unique for all materials within the file
 
 <attribute-alias>: 
-	  "blended"
-	| "diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor" | "ambientLightColor" | "fogColor"
-	| "environmentMapTexture"
-	| "depthStencil"
-	| "shininess" | "alphaTest"
-	| "cullface"
-	| "diffuseTexture" | "specularTexture" | "bumpTexture" | "normalTexture"
+	  <blending-attribute>
+	| <color-attribute>
+	| <cubemap-attribute>
+	| <depthtest-attribute>
+	| <float-attribute>
+	| <int-attribute>
+	| <texture-attribute>
 	| <string> // user-definable
 
-<rgb>: [<float>, <float>, <float>]
+<blending-attribute>:
+	"blended"
+<color-attribute>: 
+	"diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor" | "ambientLightColor" | "fogColor"
+<cubemap-attribute>:
+	"environmentMapTexture"
+<depthtest-attribute>:
+	"depthStencil"
+<float-attribute>:
+	"shininess" | "alphaTest"
+<int-attribute>:
+	"cullface"
+<texture-attribute>:
+	"diffuseTexture" | "specularTexture" | "bumpTexture" | "normalTexture"
 
 <node>:
 {
@@ -85,9 +118,7 @@
 
 <nodeid>: string // unique for each node
 
-<xyz>: [<float>, <float>, <float>]
 
-<quaternion>: [<float>, <float>, <float>]
 
 <nodepart>:
 {
