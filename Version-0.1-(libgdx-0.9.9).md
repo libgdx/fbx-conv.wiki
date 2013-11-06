@@ -11,7 +11,7 @@ The G3DB and G3DJ file format, version 0.1
 
 <majorversion>: integer // always 0
 
-<minorversion>: integer // alwats 1
+<minorversion>: integer // always 1
 
 <mesh>:
 {
