@@ -115,10 +115,10 @@ The G3DB and G3DJ file format, version 0.1
 }
 ```
 
-References:
+# References
 The G3DJ format uses ID's (strings) to reference objects within the file. ID's are case sensitive and must be unique within it's context. Referenced ID's must exist in the relevant context. For example a node part might reference a material with the ID "black", in which case there must exist a material object with the same (case sensitive) ID "black". In this example, it is allowed to also have a node with the ID "black", but it's advised to keep ID's unique throughout the file. (for another example, see below).
 
-The root object:
+# The root object
 The root of the G3DJ file format is an object ({...}) containing the following keys:
 - "version"	[required]: array of exactly two (2) numbers (integer)
 - "meshes"	[optional]: array of objects
@@ -126,7 +126,7 @@ The root of the G3DJ file format is an object ({...}) containing the following k
 - "nodes"	[optional]: array of objects
 - "animations"	[optional]: array of objects
 
-Version:
+## Version
 The version key consists of two integer value. The first value being the major version, the second being the minor version. For example:
 ```
 {
@@ -135,7 +135,7 @@ The version key consists of two integer value. The first value being the major v
 ```
 Which identifies major version 0 and minor version 1, also known as version "0.1". This is used by the reader/parser to identify the file version and decide whether and how to parse the file.
 
-Meshes:
+## Meshes
 An array of objects, where each object at least contains the following keys:
 - "attributes"	[required]: array of strings
 - "vertices"	[required]: array of floats
@@ -167,7 +167,7 @@ For example (individual keys described below):
 }
 ```
 
-Attributes:
+### Attributes
 An array of strings (enums, case-sensitive) where each string describes a vertex attribute used in the vertices array. Can be one of the following values:
 "POSITION"	: 3 floats position vertex attribute
 "NORMAL"	: 3 floats normal vertex attribute
@@ -183,10 +183,10 @@ Attributes are zero based referenced. For example texture coordinate 0 is the fi
 
 The order in which the attributes are specified must match the order of the vertices values (see the next section).
 
-Vertices:
+### Vertices
 An array of floating point values, where the amount of the values must a multiply of the number of floats defined by the attributes. For example if the attributes specified are "POSITION" (3 floats) and "COLOR" (4 floats), then the number of vertices must be a multiply of seven (can be zero). Each sequence of that number of floats (e.g. 7) is called a vertex. The values within each vertex must match the same order as in which the attributes are specified. For example if the attributes are specified as: ["POSITION", "COLOR"], then the first three values must represent the position and last four values the color.
 
-Parts:
+### Parts
 An array of objects, where each object specifies a part (or the whole) mesh, using the following form:
 "id"		[required]: string
 "type"		[required]: string
@@ -204,7 +204,7 @@ Although in practice "TRIANGLES" is most commonly used.
 
 The indices array specifies the indices used for this mesh part. The number of indices must match the type specified (e.g. a multiple of three when TRIANGLES is specified). Each index zero-based references a vertex and therefor is limited to the number of values within the vertices array of the mesh divided by the number of float specified by the attributes (see vertices for more information).
 
-Materials:
+## Materials
 An array of objects, where each object can at least contain the following keys:
 - "id"		[required]: string
 - "diffuse"	[optional]: array of three (3) floating point values
@@ -270,7 +270,7 @@ The type value is used to describe the type of texture and can be one of the fol
 "SPECULAR"
 "TRANSPARENCY"
 
-Nodes:
+## Nodes
 An array of objects, where each object can at least contain the following keys:
 - "id"		[required]: string
 - "translation"	[optional]: array of three (3) floating point values
