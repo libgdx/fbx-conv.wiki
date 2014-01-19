@@ -171,8 +171,16 @@ Changes:
 {
 	"meshpartid": <mesh-part-id>,
 	"materialid": <material-id>
-	("bones": [(<node-id> (, <node-id>)*)?])?
+	("bones": [(<bone> (, <bone>)*)?])?
 	("uvMapping": [(<uv-mapping> (, <uv-mapping>)*)?])?
+}
+
+<bone>:
+{
+	"node": <nodeid>,
+	(, "translation": <xyz>)?
+	(, "rotation": <quaternion>)?
+	(, "scale": <xyz>)?
 }
 
 <uv-mapping>: [(<integer> (, <integer>)*)?])?
