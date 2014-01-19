@@ -82,14 +82,22 @@ The G3DB and G3DJ file format, version 0.1
 
 <xyz>: [<float>, <float>, <float>]
 
-<quaternion>: [<float>, <float>, <float>]
+<quaternion>: [<float>, <float>, <float>, <float>]
 
 <nodepart>:
 {
 	"meshpartid": <meshpartid>,
 	"materialid": <materialid>
-	(, "bones": [(<nodeid> (, <nodeid>)*)?])?
+	(, "bones": [(<bone> (, <bone>)*)?])?
 	(, "uvMapping": [(<uvmapping> (, <uvmapping>)*)?])?
+}
+
+<bone>:
+{
+	"node": <nodeid>,
+	(, "translation": <xyz>)?
+	(, "rotation": <quaternion>)?
+	(, "scale": <xyz>)?
 }
 
 <uvmapping>: [(<integer> (, <integer>)*)?])?
