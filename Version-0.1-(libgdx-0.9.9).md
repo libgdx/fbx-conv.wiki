@@ -177,14 +177,15 @@ For example (individual keys described below):
 
 ### Attributes
 An array of strings (enums, case-sensitive) where each string describes a vertex attribute used in the vertices array. Can be one of the following values:
-"POSITION"	: 3 floats position vertex attribute
-"NORMAL"	: 3 floats normal vertex attribute
-"COLOR"		: 4 floats color vertex attribute
-"COLORPACKED"	: 1 float color vertex attribute (packed)
-"TANGENT"	: 3 floats tangent vertex attribute
-"BINORMAL"	: 3 floats tangent vertex attribute
-"TEXCOORD"	: 2 floats texture coordinate vertex attribute
-"BLENDWEIGHT"	: 2 floats bone weight vertex attribute
+* "POSITION"	: 3 floats position vertex attribute
+* "NORMAL"	: 3 floats normal vertex attribute
+* "COLOR"		: 4 floats color vertex attribute
+* "COLORPACKED"	: 1 float color vertex attribute (packed)
+* "TANGENT"	: 3 floats tangent vertex attribute
+* "BINORMAL"	: 3 floats tangent vertex attribute
+* "TEXCOORD"	: 2 floats texture coordinate vertex attribute
+* "BLENDWEIGHT"	: 2 floats bone weight vertex attribute
+
 As per spec, each value can be present zero or more times within the array. However the LibGDX reader restricts the POSITION, NORMAL, TANGENT and BINORMAL values to at most once and the COLOR and COLORPACKED values at most one of both (so either none, COLOR or COLORPACKED, but not both). The TEXCOORD and BLENDWEIGHT might be present up to a maximum of 8 times, optionally followed by a suffix which is ignored.
 
 Attributes are zero based referenced. For example texture coordinate 0 is the first TEXCOORD attribute, bone weight 2 is the third BLENDWEIGHT attribute.
@@ -192,22 +193,23 @@ Attributes are zero based referenced. For example texture coordinate 0 is the fi
 The order in which the attributes are specified must match the order of the vertices values (see the next section).
 
 ### Vertices
-An array of floating point values, where the amount of the values must a multiply of the number of floats defined by the attributes. For example if the attributes specified are "POSITION" (3 floats) and "COLOR" (4 floats), then the number of vertices must be a multiply of seven (can be zero). Each sequence of that number of floats (e.g. 7) is called a vertex. The values within each vertex must match the same order as in which the attributes are specified. For example if the attributes are specified as: ["POSITION", "COLOR"], then the first three values must represent the position and last four values the color.
+An array of floating point values, where the amount of the values must be a multiply of the number of floats defined by the attributes. For example if the attributes specified are "POSITION" (3 floats) and "COLOR" (4 floats), then the number of vertices must be a multiply of seven (can be zero). Each sequence of that number of floats (e.g. 7) is called a vertex. The values within each vertex must match the same order as in which the attributes are specified. For example if the attributes are specified as: ["POSITION", "COLOR"], then the first three values must represent the position and last four values the color.
 
 ### Parts
 An array of objects, where each object specifies a part (or the whole) mesh, using the following form:
-"id"		[required]: string
-"type"		[required]: string
-"indices"	[required]: array of numbers (integer)
+* "id"		[required]: string
+* "type"		[required]: string
+* "indices"	[required]: array of numbers (integer)
 
 The ID value is used to reference the mesh part and must be unique along all mesh parts (including any other meshes within the same file). Typically auto numbering is used, e.g. "meshpart1", "meshpart2", etc. as this value has no practical meaning outside the file.
 
 The Type value is used to specify the primitive type of the mesh part, valid values are (case sensitive):
-"TRIANGLES"
-"LINES"
-"POINTS"
-"TRIANGLE_STRIP"
-"LINE_STRIP"
+* "TRIANGLES"
+* "LINES"
+* "POINTS"
+* "TRIANGLE_STRIP"
+* "LINE_STRIP"
+
 Although in practice "TRIANGLES" is most commonly used.
 
 The indices array specifies the indices used for this mesh part. The number of indices must match the type specified (e.g. a multiple of three when TRIANGLES is specified). Each index zero-based references a vertex and therefor is limited to the number of values within the vertices array of the mesh divided by the number of float specified by the attributes (see vertices for more information).
