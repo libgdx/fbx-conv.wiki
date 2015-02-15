@@ -1,34 +1,21 @@
-Changes:
+Changes compared to version 0.1:
+Focuses solely on better animation support. 
+* Node animations are separated in keyframes per component.
 
-* Overall: allow integer instead of string for enums (e.g. for GL_ values), mostly useful for g3db
-* Attribute: more flexible (allow specify size, type, index etc)
-* Material: move textures to the root (todo: add texture region support)
-* Material: use Material.Attribute alias as key and allow user definable values
-* Animation: add material-animation
-
+The G3DB and G3DJ file format, version 0.2
 ```
 <root>:
 {
-	"version": [<integer>, <integer>]
-	("meshes": [(<mesh> (, <mesh>)*)?])?
-	("textures": [(<texture> (, <texture>)*)?]?
-	("materials": [(<material> (, <material>)*)?])?
-	("nodes": [(<node> (, <node>)*)?])?
-	("animations": [(<animation> (, <animation>)*)?])?
+	"version": [<majorversion>, <minorversion>]
+	(, "meshes": [(<mesh> (, <mesh>)*)?])?
+	(, "materials": [(<material> (, <material>)*)?])?
+	(, "nodes": [(<node> (, <node>)*)?])?
+	(, "animations": [(<animation> (, <animation>)*)?])?
 }
 
-<rgb>:
-	[<float>, <float>, <float>]
-<rgba>:
-	[<float>, <float>, <float>, <float>]
-<color>:
-	<rgb> | <rgba>
-<xyz>:
-	[<float>, <float>, <float>]
-<xyzw>:
-	[<float>, <float>, <float>, <float>]
-<quaternion>:
-	<xyzw>
+<majorversion>: integer // always 0
+
+<minorversion>: integer // always 1
 
 <mesh>:
 {
@@ -37,142 +24,76 @@ Changes:
 	"parts": [(<meshpart> (, <meshpart>)*)?]
 }
 
-<attribute>: 
+<attribute>: "POSITION"	| "NORMAL" | "COLOR" | "COLORPACKED" | "TANGENT" | "BINORMAL" | "TEXCOORD" | "BLENDWEIGHT"
+
+<vertex>: (<float> (, <float>)*) // amount = <vertexsize>
+
+<meshpart>:
 {
-	"usage": <attribute-usage>,
-	"size": <integer> // size in number of floats
-	("index": <integer>)? // zero-based usage identifier, default: auto-increment on same usage
-	("type": <attribute-type>)? // default "FLOAT"
-	("components": <integer>)? // default: sizeof(float) * size / sizeof(type)
-	("normalize": <bool>)? // default: type != "FLOAT"
-}
-
-<attribute-usage>:
-	  <integer> // See VertexAttributes.Usage
-	| "POSITION" | "NORMAL" | "COLOR" | "COLORPACKED" | "TANGENT" | "BINORMAL" | "TEXCOORD" | "BLENDWEIGHT"
-<attribute-type>:
-	  <integer> // A GL_ enum value
-	| "BYTE" | "UNSIGNED_BYTE" | "SHORT" | "UNSIGNED_SHORT" | "FIXED" | "FLOAT"
-
-<vertex>:
-	(<float> (, <float>)*) // amount = <vertexsize>
-
-<mesh-part>:
-{
-	"id":	<mesh-part-id>,
-	"type":	<primitive-type>,
+	"id":	<meshpartid>,
+	"type":	<primitivetype>,
 	"indices": [(<index> (, <index>)*)?]
 }
 
-<mesh-part-id>: string // unique for all meshparts within the file
+<meshpartid>: string // unique for all meshparts within the file
 
-<primitive-type>:
-	  <integer> // A GL_ enum value
-	| "TRIANGLES" | "LINES" | "POINTS" | "TRIANGLE_STRIP" | "LINE_STRIP"
+<primitivetype>: "TRIANGLES" | "LINES" | "POINTS" | "TRIANGLE_STRIP" | "LINE_STRIP"
 
 <index>: integer // 0 <= <index> < <vertexcount>
 
-<texture>:
-{
-	"id": <texture-id>,
-	"filename": <string>
-}
-
-<texture-id>: string // unique for each texture
-
 <material>:
 {
-	"id": <material-id>
-	(<attribute-alias>: <attribute-value>)*
+	"id": <materialid>
+	(, "diffuse": <rgb>)?
+	(, "ambient": <rgb>)?
+	(, "emissive": <rgb>)?
+	(, "specular": <rgb>)?
+	(, "reflection": <rgb>)?
+	(, "shininess": <float>)?
+	(, "opacity": <float>)?
+	(, "textures": [(<texture> (, <texture>)*)?])?
 }
 
-<material-id>: string // unique for all materials within the file
+<materialid>: string // unique for all materials within the file
 
-<attribute-alias>: 
-	  <blending-attribute>
-	| <color-attribute>
-	| <cubemap-attribute>
-	| <depthtest-attribute>
-	| <float-attribute>
-	| <int-attribute>
-	| <texture-attribute>
-	| <string> // user-definable
+<rgb>: [<float>, <float>, <float>]
 
-<attribute-value>: 
-	  <blending-attribute-value>
-	| <color-attribute-value>
-	| <depthtest-attribute-value>
-	| <float-attribute-value>
-	| <int-attribute-value>
-	| <texture-attribute-value>
-	| <???> // user-definable value
-
-<blending-attribute>:
-	"blended"
-<blending-attribute-value>:
+<texture>:
 {
-	("blended": <bool>)? // default: true
-	("opacity": <float>)? // default: 1.0
-	("source": <blend-function>)? // default SRC_ALPHA
-	("destination": <blend-function>)? // default ONE_MINUS_SRC_ALPHA
+	"id": <textureid>,
+	"filename": <string>,
+	"type": <texturetype>
+	(, "uvTranslation": [<float>, <float>])?
+	(, "uvScaling": [<float>, <float>])?
 }
-<blend-function>:
-	  <integer> // A GL_ enum value
-	| "SRC_ALPHA" | "ONE_MINUS_SRC_ALPHA" // FIXME: Add others
 
-<color-attribute>: 
-	"diffuseColor" | "specularColor" | "ambientColor" | "emissiveColor" | "reflectionColor"
-<color-attribute-value>:
-	<color>
+<textureid>: string // unique for each texture-file
 
-<depthtest-attribute>:
-	"depthStencil"
-<depthtest-attribute-value>:
-{
-	("function": <depth-function>)? // default LEQUAL
-	("near": <float>)? // default: 0.0
-	("far": <float>)? // default: 1.0
-	("write": <bool>)? // default: true
-}
-<depth-function>:
-	  <integer> // A GL_ enum value
-	| "LEQUAL" // FIXME: Add other functions
-
-<float-attribute>:
-	"shininess" | "alphaTest"
-<float-attribute-value>:
-	<float>
-
-<int-attribute>:
-	"cullface"
-<int-attribute-value>:
-	  <integer>
-	| "FRONT" | "BACK" | "FRONT_AND_BACK" | "NONE"
-
-<texture-attribute>:
-	"diffuseTexture" | "specularTexture" | "bumpTexture" | "normalTexture"
-<texture-attribute-value>:
-	<texture-id>
+<texturetype>: "AMBIENT" | "BUMP" | "DIFFUSE" | "EMISSIVE" | "NONE" | "NORMAL" | "REFLECTION" | "SHININESS" | "SPECULAR" | "TRANSPARENCY"
 
 <node>:
 {
-	"id": <node-id>
-	("translation": <xyz>)?
-	("rotation": <quaternion>)?
-	("scale": <xyz>)?
-	("mesh": <string>)? // DEPRECATED
-	("parts": [(<node-part> (, <node-part>)*)?])?
-	("children": [(<node> (, <node>)*)?])?
+	"id": <nodeid>
+	(, "translation": <xyz>)?
+	(, "rotation": <quaternion>)?
+	(, "scale": <xyz>)?
+	(, "mesh": <string>)? // DEPRECATED
+	(, "parts": [(<nodepart> (, <nodepart>)*)?])?
+	(, "children": [(<node> (, <node>)*)?])?
 }
 
-<node-id>: string // unique for each node
+<nodeid>: string // unique for each node
 
-<node-part>:
+<xyz>: [<float>, <float>, <float>]
+
+<quaternion>: [<float>, <float>, <float>, <float>]
+
+<nodepart>:
 {
-	"meshpartid": <mesh-part-id>,
-	"materialid": <material-id>
-	("bones": [(<bone> (, <bone>)*)?])?
-	("uvMapping": [(<uv-mapping> (, <uv-mapping>)*)?])?
+	"meshpartid": <meshpartid>,
+	"materialid": <materialid>
+	(, "bones": [(<bone> (, <bone>)*)?])?
+	(, "uvMapping": [(<uvmapping> (, <uvmapping>)*)?])?
 }
 
 <bone>:
@@ -183,38 +104,31 @@ Changes:
 	(, "scale": <xyz>)?
 }
 
-<uv-mapping>: [(<integer> (, <integer>)*)?])?
+<uvmapping>: [(<integer> (, <integer>)*)?])?
 
 <animation>:
 {
-	"id": <animation-id>
-	("nodes": [(<node-animation> (, <node-animation>)*)?])?
-	("materials": [(<material-animation> (, <material-animation>)*)?])?
+	"id": <animationid>
+	(, "bones": [(<nodeanimation> (, <nodeanimation>)*)?])?
 }
 
-<node-animation>:
+<nodeanimation>:
 {
-	"node": <node-id>,
-	"keyframes": [(<node-keyframe> (, <node-keyframe>)*)?]
+	"boneId": <nodeid>
+	(, "translation": [(<keyframe3> (, <keyframe3>)*)?])
+	(, "rotation": [(<keyframe4> (, <keyframe4>)*)?])
+	(, "scaling": [(<keyframe3> (, <keyframe3>)*)?])
 }
 
-<node-keyframe>:
+<keyframe3>:
 {
-	"keytime": <float>
-	("translation": <xyz>)
-	("rotation": <quaternion>)
-	("scale": <xyz>)
+	("keytime": <float>) // may be omitted in which case 0 is assumed
+	(, "value": <xyz>) // may be omitted in which case the node default is used
 }
 
-<material-animation>:
+<keyframe4>:
 {
-	"material": <material-id>,
-	"keyframes": [(<material-keyframe> (, <material-keyframe>)*)?]
-}
-
-<material-keyframe>:
-{
-	"keytime": <float>
-	(<attribute-alias>: <attribute-value>)*
+	("keytime": <float>) // may be omitted in which case 0 is assumed
+	(, "value": <quaternion>) // may be omitted in which case the node default is used
 }
 ```
