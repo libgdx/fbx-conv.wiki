@@ -1,5 +1,5 @@
-Changes compared to version 0.1:
-Focuses solely on better animation support. 
+Changes compared to version 0.1: focuses solely on better animation support.
+
 * Node animations are separated in keyframes per component.
 
 The G3DB and G3DJ file format, version 0.2
@@ -15,7 +15,7 @@ The G3DB and G3DJ file format, version 0.2
 
 <majorversion>: integer // always 0
 
-<minorversion>: integer // always 1
+<minorversion>: integer // always 2
 
 <mesh>:
 {
